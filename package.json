@@ -1,6 +1,6 @@
 {
   "name": "elysia-ai-toolkit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Provider-agnostic AI toolkit for Elysia, thin over the Vercel AI SDK.",
   "type": "module",
   "main": "./dist/index.js",
