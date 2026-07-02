@@ -1,0 +1,10 @@
+export { createAI, type AI, type AIConfig } from "./registry";
+export { Agent, type AgentConfig, type AgentHandle } from "./agent";
+export { runGenerate, type GenerateRequest } from "./generate";
+export { runStream, type StreamRequest, type StreamHandle } from "./stream";
+export { makePlugin } from "./plugin";
+export { tool, buildToolSet, type Tool, type ToolDef, type ToolContext } from "./tool";
+export { validateOutput } from "./structured";
+export * from "./types";
+export * from "./errors";
+export { toJSONSchema, validate, isTypeBox, isZod, type ValidateResult } from "./schema";

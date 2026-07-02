@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>elysia-ai-toolkit · Wuthering Waves demo</title>
+    <style>
+      :root {
+        color-scheme: light;
+        /* VitePress-light tokens + Elysia magenta→purple brand */
+        --bg: #ffffff;
+        --bg-soft: #f9f9fa;
+        --panel: #ffffff;
+        --edge: #e2e2e3;
+        --edge-hover: #d0d0d2;
+        --text: #3c3c43;
+        --muted: #67676c;
+        --brand-1: #ff5e9c;
+        --brand-2: #b26bff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        font: 15px/1.6 "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem;
+        background: var(--bg); color: var(--text);
+      }
+      header { margin-bottom: 2rem; }
+      h1 {
+        font-size: 2rem; font-weight: 800; letter-spacing: -.02em; margin: 0;
+        background: linear-gradient(120deg, var(--brand-1), var(--brand-2));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      header p { color: var(--muted); margin: .5rem 0 0; font-size: .95rem; }
+      header code {
+        color: var(--brand-1);
+        background: #0000000a; padding: .1rem .35rem; border-radius: .3rem;
+        font-size: .85em;
+      }
+      section {
+        margin: 1rem 0; padding: 1.15rem 1.25rem;
+        border: 1px solid var(--edge); border-radius: .75rem;
+        background: var(--bg-soft);
+        transition: border-color .15s ease;
+      }
+      section:hover { border-color: var(--edge-hover); }
+      h2 {
+        font-size: .8rem; margin: 0 0 .6rem; color: var(--muted);
+        text-transform: uppercase; letter-spacing: .08em; font-weight: 600;
+      }
+      h2 b { color: var(--brand-1); font-weight: 700; }
+      textarea {
+        width: 100%; min-height: 3.25rem; resize: vertical; font: inherit;
+        padding: .6rem .7rem; border-radius: .5rem; color: var(--text);
+        border: 1px solid var(--edge); background: var(--panel);
+      }
+      textarea:focus { outline: none; border-color: var(--brand-2); }
+      button {
+        margin-top: .6rem; padding: .5rem 1.15rem; border-radius: .5rem;
+        border: none; cursor: pointer; font: inherit; font-weight: 600; color: #fff;
+        background: linear-gradient(120deg, var(--brand-1), var(--brand-2));
+        transition: filter .15s ease;
+      }
+      button:hover { filter: brightness(1.1); }
+      pre {
+        white-space: pre-wrap; word-break: break-word; margin: .75rem 0 0;
+        min-height: 1.2rem; padding: .7rem; font-size: .92rem; color: var(--text);
+        background: var(--bg); border: 1px solid var(--edge); border-radius: .5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>elysia-ai-toolkit</h1>
+      <p>Wuthering Waves demo · <code>Elysia</code> + <code>Eden Treaty</code> · meet Cartethyia 💛</p>
+    </header>
+
+    <section>
+      <h2>POST <b>/ask</b> — quick lore question</h2>
+      <textarea id="askIn">Describe the world of Solaris-3 in exactly three words.</textarea>
+      <button id="askBtn">Ask</button>
+      <pre id="askOut"></pre>
+    </section>
+
+    <section>
+      <h2>POST <b>/lookup</b> — Cartethyia uses a tool</h2>
+      <textarea id="lookupIn">Tell me about Jiyan.</textarea>
+      <button id="lookupBtn">Look Up</button>
+      <pre id="lookupOut"></pre>
+    </section>
+
+    <section>
+      <h2>POST <b>/chat</b> — talk to Cartethyia (streaming)</h2>
+      <textarea id="chatIn">Cartethyia, who would you pair with Jiyan and why?</textarea>
+      <button id="chatBtn">Send</button>
+      <pre id="chatOut"></pre>
+    </section>
+
+    <script type="module" src="/client.js"></script>
+  </body>
+</html>
